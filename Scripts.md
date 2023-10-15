@@ -1,47 +1,47 @@
-using UnityEngine;
-using UnityEngine.XR.Management;
+> using UnityEngine;
+> using UnityEngine.XR.Management;
 
-public class DetectVR : MonoBehaviour
-{
-    public GameObject LeftHand;
-    public GameObject RightHand;
-    public static bool isDeviceVR = false;
+> public class DetectVR : MonoBehaviour
+> {
+>     public GameObject LeftHand;
+>     public GameObject RightHand;
+>     public static bool isDeviceVR = false;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        CheckIfVR();
-    }
+>     // Start is called before the first frame update
+>     void Start()
+>     {
+>         CheckIfVR();
+>     }
 
-    public void CheckIfVR()
-    {
-        var xrSettings = XRGeneralSettings.Instance;
+>     public void CheckIfVR()
+>     {
+>         var xrSettings = XRGeneralSettings.Instance;
 
-        if (xrSettings == null)
-        {
-            return;
-        }
+>         if (xrSettings == null)
+>         {
+>             return;
+>         }
 
-        var xrManager = xrSettings.Manager;
+>         var xrManager = xrSettings.Manager;
 
-        if (xrManager == null)
-        {
-            return;
-        }
+>         if (xrManager == null)
+>         {
+>             return;
+>         }
 
-        var xrLoader = xrManager.activeLoader;
+>         var xrLoader = xrManager.activeLoader;
 
-        if (xrLoader == null)
-        {
-            isDeviceVR = false;
-            LeftHand.SetActive(false);
-            RightHand.SetActive(false);
-        }
-        else
-        {
-            isDeviceVR = true;
-            LeftHand.SetActive(true);
-            RightHand.SetActive(true);
-        }
-    }
-}
+>         if (xrLoader == null)
+>         {
+>             isDeviceVR = false;
+>             LeftHand.SetActive(false);
+>             RightHand.SetActive(false);
+>         }
+>         else
+>         {
+>             isDeviceVR = true;
+>             LeftHand.SetActive(true);
+>             RightHand.SetActive(true);
+>         }
+>     }
+> }
